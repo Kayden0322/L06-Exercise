@@ -4,20 +4,13 @@ import { Picker } from '@react-native-picker/picker';
 import { useState } from 'react';
 
 export default function App() {
-  // Store user answers
   const [answers, setAnswers] = useState(['', '', '']);
-
-  // Correct answers for checking
   const correctAnswers = ['Cat', 'Dog', 'Rabbit'];
-
-  // Handle picker changes
   const handleAnswerChange = (value, index) => {
     const newAnswers = [...answers];
     newAnswers[index] = value;
     setAnswers(newAnswers);
   };
-
-  // Check answers on submit
   const handleSubmit = () => {
     let score = 0;
     answers.forEach((answer, i) => {
@@ -30,8 +23,6 @@ export default function App() {
     <ScrollView contentContainerStyle={styles.scrollContainer}>
       <View style={styles.container}>
         <Text style={styles.header}>🐾 Animal Quiz 🐾</Text>
-
-        {/* Question 1 */}
         <View style={styles.question}>
           <Image source={require('./img/kitten.jpeg')} style={styles.image} />
           <Text>What animal is this?</Text>
@@ -46,8 +37,6 @@ export default function App() {
             <Picker.Item label="Rabbit" value="Rabbit" />
           </Picker>
         </View>
-
-        {/* Question 2 */}
         <View style={styles.question}>
           <Image source={require('./img/dog.jpg')} style={styles.image} />
           <Text>What animal is this?</Text>
@@ -62,8 +51,6 @@ export default function App() {
             <Picker.Item label="Rabbit" value="Rabbit" />
           </Picker>
         </View>
-
-        {/* Question 3 */}
         <View style={styles.question}>
           <Image source={require('./img/rabbit.jpeg')} style={styles.image} />
           <Text>What animal is this?</Text>
